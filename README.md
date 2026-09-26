@@ -9,10 +9,8 @@ The project is based on **Variant 10 – ToDo Application**, but was extended wi
 - Next.js App Router, React and TypeScript
 - MongoDB Atlas with the native MongoDB driver
 - Server-side registration, login, logout and MongoDB sessions
-- Local task UI with light/dark themes, search, filters and sorting
-- CSS in `app/globals.css`
-
-## Technologies
+- MongoDB-backed task and category UI with light/dark themes, search, filters and sorting
+- Reusable SCSS in `app/globals.scss`
 
 ## Run locally
 
@@ -33,7 +31,7 @@ Registration is available at `/register`.
 
 ```bash
 npm run lint
-npm run test:registration
+npm test
 npm run build -- --webpack
 ```
 
@@ -45,6 +43,5 @@ npm run build -- --webpack
 - `types/` — shared TypeScript models
 - `docs/` — setup and API notes
 
-Task persistence is still local-first. Moving tasks and categories to MongoDB is
-implemented through protected API routes. The remaining deployment configuration
-is kept in the Vercel guide.
+Task and category persistence is implemented through protected MongoDB API routes.
+Deployment configuration is documented in the Vercel guide.

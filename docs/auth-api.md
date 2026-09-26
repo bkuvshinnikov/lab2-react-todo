@@ -1,15 +1,9 @@
-# Auth API
+# Authentication API
 
-Текущие endpoint’ы:
+- `POST /api/auth/register` creates a user and stores an scrypt password hash.
+- `POST /api/auth/login` accepts `email` and `password`, creates a seven-day session, and sets the HttpOnly `task_manager_session` cookie.
+- `POST /api/auth/logout` removes the current session and clears the cookie.
 
-- `POST /api/auth/register` — создаёт пользователя; пароль сохраняется как scrypt-хеш.
-- `POST /api/auth/login` — принимает `email` и `password`, создаёт семидневную сессию и устанавливает HttpOnly cookie `task_manager_session`.
-- `POST /api/auth/logout` — удаляет текущую сессию и очищает cookie.
+The `sessions` collection stores a hash of the token, never the raw token. A TTL index removes expired sessions. Cookies use `SameSite=Lax`, `Secure` in production, and the root path.
 
-В коллекции `sessions` хранится хеш токена, а не сам токен. Индекс TTL удаляет
-сессии после `expiresAt`. Cookie использует `SameSite=Lax`, `Secure` в production
-и путь `/`. Регистрация намеренно не выполняет автоматический вход: клиент может
-показать подтверждение регистрации, после чего пользователь входит отдельно.
-
-Проверка текущей сессии и middleware для защиты страниц появятся на следующем
-шаге, перед переносом задач из localStorage в MongoDB.
+Registration does not automatically sign the user in. The client shows a confirmation and the user logs in separately.

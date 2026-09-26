@@ -1,28 +1,19 @@
-# Деплой на Vercel
+# Vercel deployment
 
-Проект не требует отдельного `vercel.json`: Vercel автоматически определяет
-Next.js и использует `next build`.
+Vercel detects this repository as a Next.js application; no `vercel.json` is required.
 
-1. Закоммитьте и отправьте проект в GitHub.
-2. Откройте [vercel.com/new](https://vercel.com/new), выберите GitHub и нажмите
-   **Import** рядом с репозиторием.
-3. В настройках проекта оставьте Framework Preset `Next.js` и Root Directory `/`.
-4. В разделе Environment Variables добавьте для `Production`, `Preview` и
-   `Development`:
+1. Push the project to GitHub.
+2. Open [vercel.com/new](https://vercel.com/new), choose GitHub, and import the repository.
+3. Select the branch to deploy (the current development branch is `fullstack-development`), use the `Next.js` preset, and keep the root directory `/` and output directory empty.
+4. Add these variables for Production, Preview, and Development:
 
    ```text
-   MONGODB_URI=<строка подключения Atlas>
+   MONGODB_URI=<Atlas connection string>
    MONGODB_DB=task_manager
    ```
 
-   Значения не добавляются в Git и не должны иметь префикс `NEXT_PUBLIC_`.
-5. Нажмите **Deploy**.
+5. Deploy and test registration, login, logout, tasks, categories, and two-user isolation.
 
-В Atlas откройте **Network Access** и добавьте IP-адреса Vercel. Для учебного
-проекта можно временно разрешить `0.0.0.0/0`, но это открывает сетевой доступ
-ко всем адресам; используйте отдельного пользователя БД с минимальными правами
-и не публикуйте connection string. После деплоя проверьте регистрацию, вход,
-выход и изоляцию задач двух пользователей в production.
+Atlas must allow connections from Vercel under **Security → Database & Network Access → Network Access**. For a small educational deployment, `0.0.0.0/0` can be used because Vercel serverless instances do not provide one fixed free-tier IP. Use a dedicated database user with the smallest required permissions and never publish the connection string.
 
-Каждый push в подключённую ветку создаёт новый deployment. Preview deployments
-используют те же переменные окружения, если они добавлены для Preview.
+Every push to the configured production branch creates a new deployment. Preview deployments use the variables configured for Preview.
