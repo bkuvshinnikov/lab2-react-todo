@@ -335,7 +335,7 @@ function TaskManager({ user }: { user: { name: string; email: string } }) {
         </section>}
 
         <footer className="footer">
-          <span>React Task Manager</span>
+          <span>Task Manager</span>
           <span>•</span>
           <span>Local-first productivity</span>
         </footer>
