@@ -33,6 +33,7 @@ function TodoControls({
         <input
           className="search-input"
           type="text"
+          aria-label="Search tasks"
           placeholder="Search tasks..."
           value={search}
           onChange={(event) => setSearch(event.target.value)}
@@ -40,6 +41,7 @@ function TodoControls({
 
         <select
           className="category-filter"
+          aria-label="Filter by category"
           value={categoryFilter}
           onChange={(event) =>
             setCategoryFilter(event.target.value as CategoryFilter)
@@ -51,6 +53,7 @@ function TodoControls({
 
         <select
           className="sort-select"
+          aria-label="Sort tasks"
           value={sortBy}
           onChange={(event) => setSortBy(event.target.value as SortBy)}
         >
@@ -81,13 +84,15 @@ function TodoControls({
       </div>
 
       <div className="filter-row">
-        <div className="filters">
+        <div className="filters" role="group" aria-label="Filter tasks by status">
           <button
             className={
               filter === 'all'
                 ? 'active-filter'
                 : ''
             }
+            aria-pressed={filter === 'all'}
+            type="button"
             onClick={() => setFilter('all')}
           >
             All
@@ -99,6 +104,8 @@ function TodoControls({
                 ? 'active-filter'
                 : ''
             }
+            aria-pressed={filter === 'active'}
+            type="button"
             onClick={() => setFilter('active')}
           >
             Active
@@ -110,6 +117,8 @@ function TodoControls({
                 ? 'active-filter'
                 : ''
             }
+            aria-pressed={filter === 'completed'}
+            type="button"
             onClick={() => setFilter('completed')}
           >
             Completed
@@ -119,6 +128,7 @@ function TodoControls({
         {hasCompleted && (
           <button
             className="clear-button"
+            type="button"
             onClick={clearCompleted}
           >
             Clear completed

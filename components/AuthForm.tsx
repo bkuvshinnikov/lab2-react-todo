@@ -13,12 +13,12 @@ export default function AuthForm({ mode }: { mode: 'login' | 'register' }) {
   const [password, setPassword] = useState('')
   const [message, setMessage] = useState('')
   const [busy, setBusy] = useState(false)
-  const [theme, setTheme] = useState<Theme>('dark')
+  const [theme, setTheme] = useState<Theme>('light')
 
   useEffect(() => {
     /* eslint-disable react-hooks/set-state-in-effect */
     const saved = localStorage.getItem('theme')
-    if (saved === 'light') setTheme('light')
+    if (saved === 'dark') setTheme('dark')
     /* eslint-enable react-hooks/set-state-in-effect */
   }, [])
 
@@ -46,12 +46,12 @@ export default function AuthForm({ mode }: { mode: 'login' | 'register' }) {
     finally { setBusy(false) }
   }
 
-  return <main className={`auth-page ${theme}`}><section className="auth-card">
-    <button className="auth-theme-button" type="button" onClick={toggleTheme}><span>{theme === 'light' ? '☾' : '☀'}</span> {theme === 'light' ? 'Dark' : 'Light'}</button>
-    <div className="brand-icon">✓</div>
+  return <main className={`auth-page ${theme}`}><section className="auth-card" aria-labelledby="auth-title">
+    <button className="auth-theme-button" type="button" aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} theme`} onClick={toggleTheme}><span aria-hidden="true">{theme === 'light' ? '☾' : '☀'}</span> {theme === 'light' ? 'Dark' : 'Light'}</button>
+    <div className="brand-icon" aria-hidden="true">✓</div>
     <span className="eyebrow">TASK MANAGER</span>
-    <h1>{register ? 'Create your account' : 'Welcome back'}</h1>
-    <p className="subtitle">{register ? 'Start organizing what matters.' : 'Sign in to continue.'}</p>
+    <h1 id="auth-title">{register ? 'Create your account' : 'Welcome back'}</h1>
+    <p className="subtitle">{register ? 'Start organizing what matters.' : 'Sign in to see your tasks and pick up where you left off.'}</p>
     <form className="auth-form" onSubmit={submit}>
       {register && <label>Name<input value={name} onChange={event => setName(event.target.value)} required maxLength={100} autoComplete="name" /></label>}
       <label>Email<input type="email" value={email} onChange={event => setEmail(event.target.value)} required autoComplete="email" /></label>

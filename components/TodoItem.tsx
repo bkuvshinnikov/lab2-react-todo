@@ -43,6 +43,7 @@ function TodoItem({
     <li className={isOverdue(todo) ? 'overdue-task' : ''}>
       <input
         type="checkbox"
+        aria-label={`${todo.completed ? 'Reopen' : 'Complete'} ${todo.text}`}
         checked={todo.completed}
         onChange={() => toggleTodo(todo.id)}
       />
@@ -98,6 +99,7 @@ function TodoItem({
 
           <button
             className="save-button"
+            type="button"
             onClick={() => saveEdit(todo.id)}
           >
             Save
@@ -105,6 +107,7 @@ function TodoItem({
 
           <button
             className="cancel-button"
+            type="button"
             onClick={cancelEdit}
           >
             Cancel
@@ -126,7 +129,7 @@ function TodoItem({
 
               {todo.dueDate && (
                 <span className="due-date">
-                  Due: {todo.dueDate}
+                  Due {new Intl.DateTimeFormat(undefined, { month: 'short', day: 'numeric' }).format(new Date(`${todo.dueDate}T00:00:00`))}
                 </span>
               )}
 
@@ -146,6 +149,8 @@ function TodoItem({
 
           <button
             className="edit-button"
+            type="button"
+            aria-label={`Edit ${todo.text}`}
             onClick={() => startEditing(todo)}
           >
             Edit
@@ -153,6 +158,8 @@ function TodoItem({
 
           <button
             className="delete-button"
+            type="button"
+            aria-label={`Delete ${todo.text}`}
             onClick={() => deleteTodo(todo.id)}
           >
             Delete

@@ -29,6 +29,7 @@ function TodoForm({
     <div className="todo-form">
       <input
         type="text"
+        aria-label="Task description"
         placeholder="Enter a task"
         value={task}
         onChange={(event) => setTask(event.target.value)}
@@ -40,6 +41,7 @@ function TodoForm({
       />
 
       <select
+        aria-label="Priority"
         value={priority}
         onChange={(event) => setPriority(event.target.value as Priority)}
       >
@@ -49,6 +51,7 @@ function TodoForm({
       </select>
 
       <select
+        aria-label="Category"
         value={category}
         onChange={(event) => setCategory(event.target.value as Category)}
       >
@@ -57,12 +60,13 @@ function TodoForm({
 
       <input
         type="date"
+        aria-label="Due date"
         value={dueDate}
         onChange={(event) => setDueDate(event.target.value)}
       />
 
-      <button onClick={addTodo}>
-        Add
+      <button type="button" onClick={addTodo}>
+        Add task
       </button>
     </div>
   )

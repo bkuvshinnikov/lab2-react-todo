@@ -12,6 +12,7 @@ import type { Task, Priority, Category, TaskFilter, CategoryFilter, SortBy, Them
 function TaskManager({ user }: { user: { name: string; email: string } }) {
   const router = useRouter()
   const [task, setTask] = useState('')
+  const [taskError, setTaskError] = useState('')
   const [priority, setPriority] = useState<Priority>('medium')
   const [category, setCategory] = useState<Category>('work')
   const [dueDate, setDueDate] = useState('')
@@ -27,7 +28,7 @@ function TaskManager({ user }: { user: { name: string; email: string } }) {
   const [editingCategory, setEditingCategory] = useState<Category>('work')
   const [editingDueDate, setEditingDueDate] = useState('')
 
-  const [theme, setTheme] = useState<Theme>('dark')
+  const [theme, setTheme] = useState<Theme>('light')
   const [todos, setTodos] = useState<Task[]>([])
   const [categories, setCategories] = useState<Category[]>(['work', 'study', 'personal'])
   const [newCategory, setNewCategory] = useState('')
@@ -39,7 +40,7 @@ function TaskManager({ user }: { user: { name: string; email: string } }) {
     /* eslint-disable react-hooks/set-state-in-effect */
     try {
       const savedTheme = localStorage.getItem('theme')
-      setTheme(savedTheme === 'light' ? 'light' : 'dark')
+      setTheme(savedTheme === 'dark' ? 'dark' : 'light')
       fetch('/api/tasks', { cache: 'no-store' }).then(response => response.ok ? response.json() : Promise.reject(new Error('Could not load tasks.'))).then(data => setTodos(data.tasks)).catch(error => console.warn(error))
       fetch('/api/categories', { cache: 'no-store' }).then(response => response.ok ? response.json() : Promise.reject(new Error('Could not load categories.'))).then(data => setCategories(data.categories)).catch(error => console.warn(error))
     } catch (error) {
@@ -58,18 +59,26 @@ function TaskManager({ user }: { user: { name: string; email: string } }) {
 
   const addTodo = async () => {
     if (task.trim() === '') {
+      setTaskError('Enter a task name to add it.')
       return
     }
 
-    const response = await fetch('/api/tasks', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text: task, priority, category, dueDate }) })
-    if (!response.ok) return
-    const { task: newTodo } = await response.json()
-    setTodos(current => [newTodo, ...current])
-
-    setTask('')
-    setPriority('medium')
-    setCategory('work')
-    setDueDate('')
+    setTaskError('')
+    try {
+      const response = await fetch('/api/tasks', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text: task, priority, category, dueDate }) })
+      const data = await response.json().catch(() => ({}))
+      if (!response.ok) {
+        setTaskError(data.error || 'The task could not be added. Please try again.')
+        return
+      }
+      setTodos(current => [data.task, ...current])
+      setTask('')
+      setPriority('medium')
+      setCategory('work')
+      setDueDate('')
+    } catch {
+      setTaskError('You appear to be offline. Check your connection and try again.')
+    }
   }
 
   const addCategory = async () => {
@@ -213,17 +222,17 @@ function TaskManager({ user }: { user: { name: string; email: string } }) {
       <main className="todo-app">
         <header className="header">
           <div className="brand">
-            <div className="brand-icon">✓</div>
+            <div className="brand-icon" aria-hidden="true">✓</div>
 
             <div>
               <span className="eyebrow">
-                PRODUCTIVITY DASHBOARD
+                YOUR WORKSPACE
               </span>
 
               <h1>Task Manager</h1>
 
               <p className="subtitle">
-                Organize your day. Focus on what matters.
+                A clear view of what needs your attention.
               </p>
             </div>
           </div>
@@ -231,6 +240,8 @@ function TaskManager({ user }: { user: { name: string; email: string } }) {
           <div className="header-actions">
             <button
               className="theme-button"
+              type="button"
+              aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} theme`}
               onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')}
             >
               <span className="theme-icon">{theme === 'light' ? '☾' : '☀'}</span>
@@ -241,17 +252,17 @@ function TaskManager({ user }: { user: { name: string; email: string } }) {
           </div>
         </header>
 
-        <section className="dashboard-section"><TodoStats todos={todos} /></section>
+        <section className="dashboard-section" aria-label="Task overview"><TodoStats todos={todos} /></section>
 
-        {activeTab === 'tasks' && <section className="glass-panel create-section">
+        {activeTab === 'tasks' && <section className="glass-panel create-section" aria-labelledby="add-task-heading">
           <div className="section-heading">
             <div>
-              <span className="section-kicker">NEW TASK</span>
-              <h2>Create something</h2>
+              <span className="section-kicker">QUICK ADD</span>
+              <h2 id="add-task-heading">Add a task</h2>
             </div>
 
             <span className="keyboard-hint">
-              Press Enter ↵
+              Press Enter to add
             </span>
           </div>
 
@@ -267,16 +278,17 @@ function TaskManager({ user }: { user: { name: string; email: string } }) {
             addTodo={addTodo}
             categories={categories}
           />
+          {taskError && <p className="form-error" role="alert">{taskError}</p>}
         </section>}
 
         <section className="glass-panel controls-panel">
           <div className="section-heading">
             <div>
               <span className="section-kicker">WORKSPACE</span>
-              <div className="workspace-tabs"><button className={activeTab === 'tasks' ? 'active-tab' : ''} onClick={() => setActiveTab('tasks')}>Your tasks</button><button className={activeTab === 'categories' ? 'active-tab' : ''} onClick={() => setActiveTab('categories')}>Your categories</button></div>
+              <div className="workspace-tabs" role="group" aria-label="Workspace view"><button type="button" aria-pressed={activeTab === 'tasks'} className={activeTab === 'tasks' ? 'active-tab' : ''} onClick={() => setActiveTab('tasks')}>Your tasks</button><button type="button" aria-pressed={activeTab === 'categories'} className={activeTab === 'categories' ? 'active-tab' : ''} onClick={() => setActiveTab('categories')}>Your categories</button></div>
             </div>
 
-            {activeTab === 'tasks' && <span className="task-count">{visibleTodos.length} visible</span>}
+            {activeTab === 'tasks' && <span className="task-count" aria-live="polite">{visibleTodos.length} {visibleTodos.length === 1 ? 'task' : 'tasks'}</span>}
           </div>
 
           {activeTab === 'tasks' && <TodoControls
@@ -292,10 +304,10 @@ function TaskManager({ user }: { user: { name: string; email: string } }) {
             clearCompleted={clearCompleted}
             categories={categories}
           />}
-          {activeTab === 'categories' && <div className="inline-category-manager"><div className="category-create"><input value={newCategory} maxLength={40} placeholder="Category name" onChange={event => setNewCategory(event.target.value)} onKeyDown={event => { if (event.key === 'Enter') addCategory() }} /><button onClick={addCategory}>Add category</button></div><div className="category-list">{categories.map(item => <span className="category-manager-item" key={item}>{editingCategoryName === item ? <input className="category-edit-input" value={editingCategoryValue} maxLength={40} onChange={event => setEditingCategoryValue(event.target.value)} onKeyDown={event => { if (event.key === 'Enter') renameCategory(item); if (event.key === 'Escape') setEditingCategoryName(null) }} autoFocus /> : <span>{item}</span>}<span className="category-actions"><button className="edit-button" type="button" onClick={() => { setEditingCategoryName(item); setEditingCategoryValue(item) }}>Edit</button><button className="delete-button" type="button" onClick={() => deleteCategory(item)} aria-label={`Delete ${item} category`}>Delete</button></span></span>)}</div></div>}
+          {activeTab === 'categories' && <div className="inline-category-manager"><div className="category-create"><input aria-label="New category name" value={newCategory} maxLength={40} placeholder="Category name" onChange={event => setNewCategory(event.target.value)} onKeyDown={event => { if (event.key === 'Enter') addCategory() }} /><button type="button" onClick={addCategory}>Add category</button></div><div className="category-list">{categories.map(item => <span className="category-manager-item" key={item}>{editingCategoryName === item ? <input aria-label={`Rename ${item} category`} className="category-edit-input" value={editingCategoryValue} maxLength={40} onChange={event => setEditingCategoryValue(event.target.value)} onKeyDown={event => { if (event.key === 'Enter') renameCategory(item); if (event.key === 'Escape') setEditingCategoryName(null) }} autoFocus /> : <span>{item}</span>}<span className="category-actions"><button className="edit-button" type="button" aria-label={`Edit ${item} category`} onClick={() => { setEditingCategoryName(item); setEditingCategoryValue(item) }}>Edit</button><button className="delete-button" type="button" onClick={() => deleteCategory(item)} aria-label={`Delete ${item} category`}>Delete</button></span></span>)}</div></div>}
         </section>
 
-        {activeTab === 'tasks' && <section className="tasks-section">
+        {activeTab === 'tasks' && <section className="tasks-section" aria-label="Your tasks">
           <ul>
             {visibleTodos.map(todo => (
               <TodoItem
@@ -325,10 +337,10 @@ function TaskManager({ user }: { user: { name: string; email: string } }) {
             <div className="empty-state">
               <div className="empty-icon">✓</div>
 
-              <h3>Nothing here yet</h3>
+              <h3>{todos.length === 0 ? 'Your list is clear' : 'No tasks match these filters'}</h3>
 
               <p>
-                Create a task or change your filters.
+                {todos.length === 0 ? 'Add a task above when something comes to mind.' : 'Try another search or status filter.'}
               </p>
             </div>
           )}

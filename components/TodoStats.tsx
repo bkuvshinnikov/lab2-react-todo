@@ -15,9 +15,9 @@ function TodoStats({ todos }: TodoStatsProps) {
       : Math.round((completed / total) * 100)
 
   return (
-    <div className="stats-grid">
+    <div className="stats-grid" aria-label="Task overview">
       <div className="stat-card">
-        <div className="stat-icon total-icon">
+        <div className="stat-icon total-icon" aria-hidden="true">
           ◈
         </div>
 
@@ -31,7 +31,7 @@ function TodoStats({ todos }: TodoStatsProps) {
       </div>
 
       <div className="stat-card">
-        <div className="stat-icon active-icon">
+        <div className="stat-icon active-icon" aria-hidden="true">
           ↗
         </div>
 
@@ -45,7 +45,7 @@ function TodoStats({ todos }: TodoStatsProps) {
       </div>
 
       <div className="stat-card">
-        <div className="stat-icon completed-icon">
+        <div className="stat-icon completed-icon" aria-hidden="true">
           ✓
         </div>
 
@@ -67,7 +67,7 @@ function TodoStats({ todos }: TodoStatsProps) {
           <strong>{completion}%</strong>
         </div>
 
-        <div className="progress-track">
+        <div className="progress-track" role="progressbar" aria-label="Tasks completed" aria-valuemin={0} aria-valuemax={100} aria-valuenow={completion}>
           <div
             className="progress-bar"
             style={{
