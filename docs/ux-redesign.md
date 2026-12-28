@@ -1,10 +1,8 @@
 # Task Manager: Full-Stack Application and UI/UX Redesign
 
-## UFCE4W-30-2: Web Development and User Experience
-
 ## Project overview
 
-This report describes the Task Manager application developed for the UFCE4W-30-2 Web Development and User Experience coursework and its subsequent interface redesign. The project began as a React and Vite ToDo lab and was developed into a full-stack application using Next.js, TypeScript, MongoDB Atlas, authentication, server-side API routes, and Vercel. The redesign applies usability, user focus, cognition, cognitive load, visual design, accessibility, and quality concepts from the supplied course lectures (Lectures 1–7, 9–11). No Lecture 8 file was supplied.
+This report describes the Task Manager application developed for the Web Development and User Experience coursework and its subsequent interface redesign. The project began as a React and Vite ToDo lab and was developed into a full-stack application using Next.js, TypeScript, MongoDB Atlas, authentication, server-side API routes, and Vercel. The redesign applies usability, user focus, cognition, cognitive load, visual design, accessibility, and quality concepts from the supplied course lectures (Lectures 1–7, 9–11). No Lecture 8 file was supplied.
 
 The application supports a signed-in user in creating and managing tasks and categories, organizing work by priority and due date, and viewing public holidays. Its primary design goal is to make the task workflow and current workspace state easier to understand while preserving the functions developed for the Web Programming project.
 
@@ -63,9 +61,9 @@ The holidays view is a separate workspace tab so that planning information remai
 
 ## UI/UX redesign and rationale
 
-The redesign reduces the decorative grid, translucent surfaces and heavy shadows used by the earlier interface. A quieter canvas, clearer surfaces and a restrained accent color make task content and primary actions easier to distinguish. This applies the lecture emphasis on user focus and cognitive load, alongside hierarchy and contrast in visual design (UFCE4W-30-2 course lecture materials, 2026, Lectures 3–4 and 6).
+The redesign reduces the decorative grid, translucent surfaces and heavy shadows used by the earlier interface. A quieter canvas, clearer surfaces and a restrained accent color make task content and primary actions easier to distinguish. This applies the lecture emphasis on user focus and cognitive load, alongside hierarchy and contrast in visual design (Web Development and User Experience course lecture materials, 2026, Lectures 3–4 and 6).
 
-Related task-entry fields are grouped together, and the section is labelled “Add a task”. Search, sorting and filters are grouped in the workspace area. The content width is limited on large screens, and the layout reorganizes on narrow screens so controls do not have to compress into a desktop row. These choices support scanning, recognition and responsive quality (UFCE4W-30-2 course lecture materials, 2026, Lectures 2, 4 and 11).
+Related task-entry fields are grouped together, and the section is labelled “Add a task”. Search, sorting and filters are grouped in the workspace area. The content width is limited on large screens, and the layout reorganizes on narrow screens so controls do not have to compress into a desktop row. These choices support scanning, recognition and responsive quality (Web Development and User Experience course lecture materials, 2026, Lectures 2, 4 and 11).
 
 Light and dark themes share the same structure and interaction patterns. This keeps navigation and control locations consistent while adapting surface and text colors. Visible keyboard focus, accessible control labels, task-creation feedback and reduced-motion support improve the interface’s communication and accessibility. These are implementation choices; a complete contrast audit and assistive-technology evaluation have not been conducted. WCAG 2.2 provides criteria for perceivable, operable, understandable and robust interfaces (W3C, 2024).
 
@@ -149,9 +147,9 @@ OWASP (n.d.b) *Session Management Cheat Sheet*. Available at: https://cheatsheet
 
 MongoDB (n.d.) *MongoDB Node.js Driver*. Available at: https://www.mongodb.com/docs/drivers/node/current/ (Accessed: 28 December 2026).
 
-TSI (2026) *Coursework or Assessment Specification: UFCE4W-30-2 Web Development and User Experience*. Unpublished assessment brief.
+TSI (2026) *Coursework or Assessment Specification: Web Development and User Experience*. Unpublished assessment brief.
 
-UFCE4W-30-2 course lecture materials (2026), *Lectures 1–7 and 9–11*. Unpublished course materials.
+Web Development and User Experience course lecture materials (2026), *Lectures 1–7 and 9–11*. Unpublished course materials.
 
 Vercel (n.d.a) *Server and Client Components*. Available at: https://nextjs.org/docs/app/getting-started/server-and-client-components (Accessed: 28 December 2026).
 
