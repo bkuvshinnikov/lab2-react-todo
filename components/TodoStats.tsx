@@ -15,7 +15,7 @@ function TodoStats({ todos }: TodoStatsProps) {
       : Math.round((completed / total) * 100)
 
   return (
-    <div className="stats-grid" aria-label="Task overview">
+    <div className="stats-grid" role="group" aria-label="Task overview">
       <div className="stat-card">
         <div className="stat-icon total-icon" aria-hidden="true">
           ◈

@@ -26,7 +26,7 @@ export async function createSession(userId: Session['userId']) {
   const now = new Date()
   const expiresAt = new Date(now.getTime() + SESSION_TTL_MS)
   const sessions = await getSessionsCollection()
-  await sessions.insertOne({ _id: token, userId, tokenHash: hashSessionToken(token), createdAt: now, expiresAt })
+  await sessions.insertOne({ userId, tokenHash: hashSessionToken(token), createdAt: now, expiresAt })
   return { token, expiresAt }
 }
 

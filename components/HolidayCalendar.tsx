@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { getBrowserPreference, PREFERENCES_CHANGED_EVENT, setBrowserPreference } from '@/lib/browser-preferences'
 
 interface CountryOption {
   countryCode: string
@@ -50,7 +51,7 @@ export default function HolidayCalendar() {
   useEffect(() => {
     let savedCountry = ''
     try {
-      const saved = localStorage.getItem('holiday-country')
+      const saved = getBrowserPreference('holiday-country')
       if (saved && /^[A-Z]{2}$/.test(saved)) savedCountry = saved
     } catch {
       // The calendar still works when browser storage is unavailable.
@@ -79,10 +80,16 @@ export default function HolidayCalendar() {
 
   useEffect(() => {
     try {
-      localStorage.setItem('holiday-country', country)
+      setBrowserPreference('holiday-country', country)
     } catch {
       // The selected country remains usable for this visit.
     }
+  }, [country])
+
+  useEffect(() => {
+    const saveCurrentCountry = () => setBrowserPreference('holiday-country', country)
+    window.addEventListener(PREFERENCES_CHANGED_EVENT, saveCurrentCountry)
+    return () => window.removeEventListener(PREFERENCES_CHANGED_EVENT, saveCurrentCountry)
   }, [country])
 
   useEffect(() => {

@@ -26,18 +26,13 @@ function TodoForm({
   categories,
 }: TodoFormProps) {
   return (
-    <div className="todo-form">
+    <form className="todo-form" onSubmit={event => { event.preventDefault(); addTodo() }}>
       <input
         type="text"
         aria-label="Task description"
         placeholder="Enter a task"
         value={task}
         onChange={(event) => setTask(event.target.value)}
-        onKeyDown={(event) => {
-          if (event.key === 'Enter') {
-            addTodo()
-          }
-        }}
       />
 
       <select
@@ -65,10 +60,10 @@ function TodoForm({
         onChange={(event) => setDueDate(event.target.value)}
       />
 
-      <button type="button" onClick={addTodo}>
+      <button type="submit">
         Add task
       </button>
-    </div>
+    </form>
   )
 }
 

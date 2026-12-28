@@ -7,6 +7,7 @@ import TodoItem from './TodoItem'
 import TodoControls from './TodoControls'
 import TodoStats from './TodoStats'
 import HolidayCalendar from './HolidayCalendar'
+import { getBrowserPreference, PREFERENCES_CHANGED_EVENT, setBrowserPreference } from '@/lib/browser-preferences'
 
 import type { Task, Priority, Category, TaskFilter, CategoryFilter, SortBy, Theme } from '@/types/task'
 
@@ -40,7 +41,7 @@ function TaskManager({ user }: { user: { name: string; email: string } }) {
   useEffect(() => {
     /* eslint-disable react-hooks/set-state-in-effect */
     try {
-      const savedTheme = localStorage.getItem('theme')
+      const savedTheme = getBrowserPreference('theme')
       setTheme(savedTheme === 'dark' ? 'dark' : 'light')
       fetch('/api/tasks', { cache: 'no-store' }).then(response => response.ok ? response.json() : Promise.reject(new Error('Could not load tasks.'))).then(data => setTodos(data.tasks)).catch(error => console.warn(error))
       fetch('/api/categories', { cache: 'no-store' }).then(response => response.ok ? response.json() : Promise.reject(new Error('Could not load categories.'))).then(data => setCategories(data.categories)).catch(error => console.warn(error))
@@ -51,11 +52,13 @@ function TaskManager({ user }: { user: { name: string; email: string } }) {
   }, [])
 
   useEffect(() => {
-    try {
-      localStorage.setItem('theme', theme)
-    } catch (error) {
-      console.warn('Could not save theme.', error)
-    }
+    setBrowserPreference('theme', theme)
+  }, [theme])
+
+  useEffect(() => {
+    const saveCurrentTheme = () => setBrowserPreference('theme', theme)
+    window.addEventListener(PREFERENCES_CHANGED_EVENT, saveCurrentTheme)
+    return () => window.removeEventListener(PREFERENCES_CHANGED_EVENT, saveCurrentTheme)
   }, [theme])
 
   const addTodo = async () => {
@@ -282,7 +285,8 @@ function TaskManager({ user }: { user: { name: string; email: string } }) {
           {taskError && <p className="form-error" role="alert">{taskError}</p>}
         </section>}
 
-        <section className="glass-panel controls-panel">
+        <section className="glass-panel controls-panel" aria-labelledby="workspace-panel-heading">
+          <h2 className="sr-only" id="workspace-panel-heading">Workspace</h2>
           <div className="section-heading">
             <div>
               <span className="section-kicker">WORKSPACE</span>
@@ -310,7 +314,8 @@ function TaskManager({ user }: { user: { name: string; email: string } }) {
 
         {activeTab === 'holidays' && <HolidayCalendar />}
 
-        {activeTab === 'tasks' && <section className="tasks-section" aria-label="Your tasks">
+        {activeTab === 'tasks' && <section className="tasks-section" aria-labelledby="tasks-heading">
+          <h2 className="sr-only" id="tasks-heading">Your tasks</h2>
           <ul>
             {visibleTodos.map(todo => (
               <TodoItem

@@ -1,7 +1,7 @@
 import type { ObjectId } from 'mongodb'
 
 export interface Session {
-  _id: string
+  _id: ObjectId
   userId: ObjectId
   tokenHash: string
   expiresAt: Date

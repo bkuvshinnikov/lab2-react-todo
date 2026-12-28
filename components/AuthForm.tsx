@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { FormEvent, useEffect, useState } from 'react'
 import type { Theme } from '@/types/task'
+import { getBrowserPreference, PREFERENCES_CHANGED_EVENT, setBrowserPreference } from '@/lib/browser-preferences'
 
 export default function AuthForm({ mode }: { mode: 'login' | 'register' }) {
   const register = mode === 'register'
@@ -17,7 +18,7 @@ export default function AuthForm({ mode }: { mode: 'login' | 'register' }) {
 
   useEffect(() => {
     /* eslint-disable react-hooks/set-state-in-effect */
-    const saved = localStorage.getItem('theme')
+    const saved = getBrowserPreference('theme')
     if (saved === 'dark') setTheme('dark')
     /* eslint-enable react-hooks/set-state-in-effect */
   }, [])
@@ -25,8 +26,14 @@ export default function AuthForm({ mode }: { mode: 'login' | 'register' }) {
   function toggleTheme() {
     const next = theme === 'light' ? 'dark' : 'light'
     setTheme(next)
-    localStorage.setItem('theme', next)
+    setBrowserPreference('theme', next)
   }
+
+  useEffect(() => {
+    const saveCurrentTheme = () => setBrowserPreference('theme', theme)
+    window.addEventListener(PREFERENCES_CHANGED_EVENT, saveCurrentTheme)
+    return () => window.removeEventListener(PREFERENCES_CHANGED_EVENT, saveCurrentTheme)
+  }, [theme])
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
