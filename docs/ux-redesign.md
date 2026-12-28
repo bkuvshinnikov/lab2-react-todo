@@ -31,14 +31,13 @@ The application’s route handlers provide a boundary for validation, authentica
 The architecture can be summarized as follows:
 
 ```mermaid
-flowchart LR
-  U[User] --> B[Browser UI<br/>Next.js and React]
-  B -->|session cookie and JSON requests| R[Next.js route handlers]
-  R -->|users, sessions, tasks, categories| DB[(MongoDB Atlas)]
-  R -->|country and year request| API[Nager.Date API v4]
-  R -->|JSON response| B
-  V[Vercel hosting] -. serves .-> B
-  V -. runs .-> R
+flowchart TB
+  U[User] --> B[Browser UI]
+  V[Vercel] --> B
+  B -->|Session and data requests| R[Next.js server routes]
+  V --> R
+  R --> DB[(MongoDB Atlas)]
+  R --> API[Nager.Date API v4]
 ```
 
 ## Database and session management
