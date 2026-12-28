@@ -10,7 +10,7 @@ The application supports a signed-in user in creating and managing tasks and cat
 
 ## Domain analysis
 
-The application belongs to the personal productivity and task-management domain. People use a task manager to move reminders out of working memory, decide what deserves attention, and track work until completion. A useful task record therefore needs more than a text label: this application associates a task with its owner, completion state, priority, category, due date and timestamps. Categories provide a lightweight way to group tasks without requiring a separate project-management hierarchy. Search, status filters and sorting help users find work as the list grows.
+The application belongs to the personal productivity and task-management domain. People use a task manager to externalize reminders, choose what deserves attention and track work to completion. A task record therefore includes its owner, completion state, priority, category, due date and timestamps. Categories group tasks without requiring a larger project hierarchy. Search, status filters and sorting help users find work as the list grows.
 
 The primary actor is an authenticated individual. Their main workflow is to sign in, create a task, optionally assign its priority, category and due date, then review, update, complete or delete it. Registration and login protect personal data. The holiday calendar is a supporting planning function: a user chooses a country, scans dates and holiday names, and considers the information alongside their own commitments. Holiday data comes from an external provider and is not part of a user’s task records.
 
@@ -27,14 +27,6 @@ The application is intended for people who want a straightforward personal task 
 The client uses Next.js 16.3.5 App Router, React 19.2.8 and TypeScript 5. The main interface is styled with Sass/SCSS 1.105 and CSS custom properties; Tailwind CSS and PostCSS packages are installed but are not the styling system used by the main interface. The server uses the Node.js runtime and Next.js route handlers. MongoDB Atlas is accessed through the official MongoDB Node.js driver 7.x. Password hashing uses Node.js `scrypt`. ESLint 9, TypeScript and Node.js’s built-in test runner are used as development tools.
 
 The browser renders the interactive task manager and sends requests to the application’s server routes. The root page is a dynamic server-rendered route: it checks the current session, redirects unauthenticated visitors to the login page, and supplies the signed-in user’s basic details to the client task manager. This keeps session checks and database access on the server while allowing task controls to respond interactively in the browser. Next.js documents this split between server and client components as a way to keep server-only work out of the client bundle (Vercel, n.d.a).
-
-The main data flow is:
-
-Browser interface → Next.js route handlers → MongoDB Atlas
-
-The holiday feature adds a second server-side path:
-
-Browser interface → `/api/holidays` or `/api/holidays/countries` → Nager.Date API
 
 The application’s route handlers provide a boundary for validation, authentication, database operations, and external API error handling. Next.js route handlers support defining server endpoints within the App Router (Vercel, n.d.b).
 
@@ -123,13 +115,13 @@ The screenshots show the redesign in context. The dashboard comparison uses the 
 
 ![Cookie and browser-storage settings expanded on mobile](screenshots/qa-cookie-settings-mobile.png)
 
-The images are stored in the `screenshots/` folder beside this document. Keep that folder beside the Markdown file when moving both into Obsidian.
+The images are stored in `screenshots/` beside this document; keep that folder beside the Markdown file in Obsidian.
 
 ## SEO, rendering and deployment
 
 The root layout defines the document language as English and sets the title to “Task Manager” and the description to “Organize your day. Focus on what matters.” Login and registration have route-specific titles and descriptions. `metadataBase`, Open Graph and Twitter card fields use the production site URL, and `app/opengraph-image.tsx` generates a 1200 × 630 sharing image. Next.js supports page metadata and file-based sitemap and robots routes through its Metadata API (Vercel, n.d.c). The generated `sitemap.xml` lists the public login and registration pages; `robots.txt` allows public routes and disallows `/api/`. The authenticated dashboard is dynamically rendered and redirects signed-out visitors, so it is not included in the sitemap. SEO coverage is appropriate to this small signed-in tool but does not include public product content or structured data.
 
-The project is configured for deployment on Vercel and uses GitHub for source control. During the current check, the public Vercel alias redirected to `/login`, but `/robots.txt` returned 404. The production response did not contain the new metadata and styling, which confirms that the current local changes were not yet deployed at that time. The local production build returned `200` for `/robots.txt`, `/sitemap.xml`, `/opengraph-image` and `/login`. A successful build alone does not establish that the intended production deployment is live; the deployed commit and both holiday API routes still need confirmation after publication.
+The project is configured for deployment on Vercel and uses GitHub for source control. The Vercel status attached to commit `11e8cf0` reported success, but the public production alias still redirected to `/login` and returned 404 for `/robots.txt` and `/sitemap.xml`. The production response did not contain the new metadata and styling, so the current commit was not confirmed at the public alias. The local production build returned `200` for `/robots.txt`, `/sitemap.xml`, `/opengraph-image` and `/login`. The deployed commit and both holiday API routes still need confirmation at production.
 
 ## Validation and limitations
 
