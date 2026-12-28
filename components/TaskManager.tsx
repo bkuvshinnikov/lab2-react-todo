@@ -6,6 +6,7 @@ import TodoForm from './TodoForm'
 import TodoItem from './TodoItem'
 import TodoControls from './TodoControls'
 import TodoStats from './TodoStats'
+import HolidayCalendar from './HolidayCalendar'
 
 import type { Task, Priority, Category, TaskFilter, CategoryFilter, SortBy, Theme } from '@/types/task'
 
@@ -32,7 +33,7 @@ function TaskManager({ user }: { user: { name: string; email: string } }) {
   const [todos, setTodos] = useState<Task[]>([])
   const [categories, setCategories] = useState<Category[]>(['work', 'study', 'personal'])
   const [newCategory, setNewCategory] = useState('')
-  const [activeTab, setActiveTab] = useState<'tasks' | 'categories'>('tasks')
+  const [activeTab, setActiveTab] = useState<'tasks' | 'categories' | 'holidays'>('tasks')
   const [editingCategoryName, setEditingCategoryName] = useState<string | null>(null)
   const [editingCategoryValue, setEditingCategoryValue] = useState('')
 
@@ -252,7 +253,7 @@ function TaskManager({ user }: { user: { name: string; email: string } }) {
           </div>
         </header>
 
-        <section className="dashboard-section" aria-label="Task overview"><TodoStats todos={todos} /></section>
+        {activeTab === 'tasks' && <section className="dashboard-section" aria-label="Task overview"><TodoStats todos={todos} /></section>}
 
         {activeTab === 'tasks' && <section className="glass-panel create-section" aria-labelledby="add-task-heading">
           <div className="section-heading">
@@ -285,7 +286,7 @@ function TaskManager({ user }: { user: { name: string; email: string } }) {
           <div className="section-heading">
             <div>
               <span className="section-kicker">WORKSPACE</span>
-              <div className="workspace-tabs" role="group" aria-label="Workspace view"><button type="button" aria-pressed={activeTab === 'tasks'} className={activeTab === 'tasks' ? 'active-tab' : ''} onClick={() => setActiveTab('tasks')}>Your tasks</button><button type="button" aria-pressed={activeTab === 'categories'} className={activeTab === 'categories' ? 'active-tab' : ''} onClick={() => setActiveTab('categories')}>Your categories</button></div>
+              <div className="workspace-tabs" role="group" aria-label="Workspace view"><button type="button" aria-pressed={activeTab === 'tasks'} className={activeTab === 'tasks' ? 'active-tab' : ''} onClick={() => setActiveTab('tasks')}>Your tasks</button><button type="button" aria-pressed={activeTab === 'categories'} className={activeTab === 'categories' ? 'active-tab' : ''} onClick={() => setActiveTab('categories')}>Categories</button><button type="button" aria-pressed={activeTab === 'holidays'} className={activeTab === 'holidays' ? 'active-tab' : ''} onClick={() => setActiveTab('holidays')}>Holidays</button></div>
             </div>
 
             {activeTab === 'tasks' && <span className="task-count" aria-live="polite">{visibleTodos.length} {visibleTodos.length === 1 ? 'task' : 'tasks'}</span>}
@@ -306,6 +307,8 @@ function TaskManager({ user }: { user: { name: string; email: string } }) {
           />}
           {activeTab === 'categories' && <div className="inline-category-manager"><div className="category-create"><input aria-label="New category name" value={newCategory} maxLength={40} placeholder="Category name" onChange={event => setNewCategory(event.target.value)} onKeyDown={event => { if (event.key === 'Enter') addCategory() }} /><button type="button" onClick={addCategory}>Add category</button></div><div className="category-list">{categories.map(item => <span className="category-manager-item" key={item}>{editingCategoryName === item ? <input aria-label={`Rename ${item} category`} className="category-edit-input" value={editingCategoryValue} maxLength={40} onChange={event => setEditingCategoryValue(event.target.value)} onKeyDown={event => { if (event.key === 'Enter') renameCategory(item); if (event.key === 'Escape') setEditingCategoryName(null) }} autoFocus /> : <span>{item}</span>}<span className="category-actions"><button className="edit-button" type="button" aria-label={`Edit ${item} category`} onClick={() => { setEditingCategoryName(item); setEditingCategoryValue(item) }}>Edit</button><button className="delete-button" type="button" onClick={() => deleteCategory(item)} aria-label={`Delete ${item} category`}>Delete</button></span></span>)}</div></div>}
         </section>
+
+        {activeTab === 'holidays' && <HolidayCalendar />}
 
         {activeTab === 'tasks' && <section className="tasks-section" aria-label="Your tasks">
           <ul>

@@ -60,6 +60,16 @@ On a narrow viewport, the summary becomes a two-column grid, task-entry fields s
 
 The styling and interaction patterns are shared across the login form, task workspace, and category management so that controls, spacing, and feedback remain consistent.
 
+## Holiday calendar integration
+
+The workspace now has a separate **Holidays** view. It adds date-planning context without adding another card or badge to every task. The calendar defaults to Latvia, allows the user to switch countries, remembers that choice in the browser, and shows national and regional scope in the selected-day details. The month grid marks public holidays (excluding observances), supports arrow-key movement between dates, and collapses to simple markers on a narrow screen. A month agenda provides readable holiday names on both mobile and desktop.
+
+The server proxies the Nager.Date Community API v4 and caches country lists for a week and holiday results for a day. This avoids exposing provider details in client code, limits repeat requests, and lets the interface show a retry message if the provider is unavailable. The calendar cites its data source in the UI. See [holiday calendar implementation notes](holiday-calendar.md).
+
+The screenshots in that document show the new calendar in light and dark themes and on a 390 px mobile viewport. They document the current feature states; they are not a before/after comparison.
+
+The API provides national and first-level regional data; regional holidays are labeled as such rather than presented as applying to everyone. Formal participant testing and contrast testing are still outstanding.
+
 ## How the lecture guidance was applied
 
 - **Lectures 1–2 — UX and usability:** Retained the core user goal and made the primary action explicit. Labels and messages support task completion; familiar controls keep the interaction learnable.
@@ -71,7 +81,7 @@ The styling and interaction patterns are shared across the login form, task work
 
 ## Review and validation
 
-I rendered and inspected the original and redesigned screens at the documented desktop and mobile viewport sizes. `npm run lint` completed successfully, and `git diff --check` reported no whitespace errors. No automated test suite or participant usability study was run.
+I rendered and inspected the redesigned screens at the documented desktop and mobile viewport sizes. For the holiday integration, I also verified the app routes against live provider data (204 supported countries; 49 Latvian API entries for 2026, of which 16 are tagged `Public`). `npm run lint` completed successfully, and `git diff --check` reported no whitespace errors. No automated test suite or participant usability study was run.
 
 The lecture notes describe usability testing as iterative and evidence-based. To validate the design with users, test these scenarios without coaching participants:
 
